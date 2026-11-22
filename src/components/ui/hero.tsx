@@ -149,10 +149,6 @@ export default function HeroSection() {
     setDevice(isMobileDevice() ? "mobile" : "desktop")
   }, [])
   const lenis = useLenis()
-  const [skipIntro, setSkipIntro] = useState(false)
-  useEffect(() => {
-    try { setSkipIntro(preloaderDone && !!sessionStorage.getItem("preloader-done")) } catch {}
-  }, [preloaderDone])
 
   const scrollY = useMotionValue(0)
   const contentY = useTransform(scrollY, [0, 600], [0, prefersReduced ? 0 : -60])
@@ -193,22 +189,32 @@ export default function HeroSection() {
 
       {/* ── Scattered video wall — mobile: fixed scatter, gentle float ── */}
       <motion.div className="absolute inset-0 z-0 pointer-events-none" style={{ scale: wallScale, opacity: wallOpacity }}>
-      {device === "mobile" && (
-        <div className="absolute inset-0 z-0 pointer-events-none" aria-hidden="true">
+      {device !== "desktop" && (
+        /* Rendered on the server too: the first frames (4–10 KB each) arrive with
+           the HTML and fade in by CSS alone, so a phone on slow mobile data sees a
+           live wall at once instead of empty tiles until the scripts load. The
+           videos mount on top once JS knows this is a phone. */
+        <div className={"absolute inset-0 z-0 pointer-events-none" + (device === "unknown" ? " md:hidden" : "")} aria-hidden="true">
           {MOBILE_REEL.map((clip, i) => (
             <div key={clip.src} className={`absolute ${clip.cls}`} style={clip.pos}>
-              <HeroClip
-                className="block w-full rounded-lg object-cover"
+              <div
+                className="hero-tile-in relative rounded-lg overflow-hidden"
                 style={{
                   aspectRatio: "16/9",
                   boxShadow: "0 14px 34px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.07)",
+                  animationDelay: `${0.15 + i * 0.08}s`,
                 }}
-                initial={{ opacity: 0 }}
-                animate={preloaderDone ? { opacity: 1 } : { opacity: 0 }}
-                transition={{ duration: 0.8, delay: 0.45 + i * 0.1, ease: EASE_DEFAULT }}
-                src={clip.src}
-                poster={clip.src.replace(".mp4", ".webp")}
-              />
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={clip.src.replace(".mp4", ".webp")} alt="" decoding="async" className="absolute inset-0 w-full h-full object-cover" />
+                {device === "mobile" && (
+                  <HeroClip
+                    className="absolute inset-0 w-full h-full object-cover"
+                    src={clip.src}
+                    poster={clip.src.replace(".mp4", ".webp")}
+                  />
+                )}
+              </div>
             </div>
           ))}
           {/* Scrim — keeps the centred copy legible wherever a clip lands */}
@@ -289,9 +295,10 @@ export default function HeroSection() {
         >
           {/* Live badge */}
           <motion.div
-            className="flex items-center gap-2 mb-5"
+            className="hero-rise flex items-center gap-2 mb-5"
+            style={{ animationDelay: "0.1s" }}
             variants={{ hidden: { opacity: 0, y: 10 }, visible: { opacity: 1, y: 0 } }}
-            initial={skipIntro ? false : "hidden"}
+            initial={false}
             animate={preloaderDone ? "visible" : "hidden"}
             transition={{ duration: 0.6, delay: 0.1, ease: EASE_DEFAULT }}
             suppressHydrationWarning
@@ -313,9 +320,10 @@ export default function HeroSection() {
 
           {/* Name eyebrow */}
           <motion.p
-            className="font-mono text-[15px] md:text-base tracking-[0.06em] mb-5 md:mb-6"
+            className="hero-rise font-mono text-[15px] md:text-base tracking-[0.06em] mb-5 md:mb-6"
+            style={{ animationDelay: "0.18s" }}
             variants={{ hidden: { opacity: 0, y: 10 }, visible: { opacity: 1, y: 0 } }}
-            initial={skipIntro ? false : "hidden"}
+            initial={false}
             animate={preloaderDone ? "visible" : "hidden"}
             transition={{ duration: 0.6, delay: 0.18, ease: EASE_DEFAULT }}
             suppressHydrationWarning
@@ -329,10 +337,10 @@ export default function HeroSection() {
             style={{ letterSpacing: "-0.04em", lineHeight: "1.05" }}
           >
             <motion.span
-              className="block font-black gradient-text whitespace-nowrap"
-              style={{ fontFamily: "var(--font-display), sans-serif", fontSize: "clamp(1.75rem, 7.6vw, 5.4rem)" }}
+              className="hero-rise block font-black gradient-text whitespace-nowrap"
+              style={{ fontFamily: "var(--font-display), sans-serif", fontSize: "clamp(1.75rem, 7.6vw, 5.4rem)", animationDelay: "0.14s" }}
               variants={{ hidden: { opacity: 0, y: 24 }, visible: { opacity: 1, y: 0 } }}
-              initial={skipIntro ? false : "hidden"}
+              initial={false}
               animate={preloaderDone ? "visible" : "hidden"}
               transition={{ duration: 0.9, delay: 0.14, ease: EASE_DEFAULT }}
               suppressHydrationWarning
@@ -345,10 +353,10 @@ export default function HeroSection() {
 
           {/* Subline */}
           <motion.div
-            className="text-[16px] md:text-[19px] max-w-sm md:max-w-lg mb-10 leading-[1.55]"
-            style={{ color: "var(--text)", opacity: 0.75 }}
+            className="hero-rise text-[16px] md:text-[19px] max-w-sm md:max-w-lg mb-10 leading-[1.55]"
+            style={{ color: "var(--text)", opacity: 0.75, animationDelay: "0.24s" }}
             variants={{ hidden: { opacity: 0, y: 16 }, visible: { opacity: 0.75, y: 0 } }}
-            initial={skipIntro ? false : "hidden"}
+            initial={false}
             animate={preloaderDone ? "visible" : "hidden"}
             transition={{ duration: 0.7, delay: 0.24, ease: EASE_DEFAULT }}
             suppressHydrationWarning
@@ -360,9 +368,10 @@ export default function HeroSection() {
 
           {/* CTAs */}
           <motion.div
-            className="flex flex-col sm:flex-row items-center gap-3 mb-12"
+            className="hero-rise flex flex-col sm:flex-row items-center gap-3 mb-12"
+            style={{ animationDelay: "0.32s" }}
             variants={{ hidden: { opacity: 0, y: 16 }, visible: { opacity: 1, y: 0 } }}
-            initial={skipIntro ? false : "hidden"}
+            initial={false}
             animate={preloaderDone ? "visible" : "hidden"}
             transition={{ duration: 0.7, delay: 0.32, ease: EASE_DEFAULT }}
             suppressHydrationWarning

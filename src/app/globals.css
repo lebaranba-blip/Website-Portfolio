@@ -525,3 +525,12 @@ h3 { letter-spacing: -0.02em !important; font-weight: 700 !important; }
 @keyframes amb-a { to { transform: translate3d(28vw, 22vh, 0) scale(1.15); } }
 @keyframes amb-b { to { transform: translate3d(-30vw, -18vh, 0) scale(0.9); } }
 @keyframes amb-c { to { transform: translate3d(-22vw, 30vh, 0) scale(1.2); } }
+
+/* Hero clip tiles on phones: posters arrive with the HTML and fade in by CSS,
+   no waiting for the scripts */
+.hero-tile-in { animation: hero-tile-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes hero-tile-in { from { opacity: 0; transform: scale(0.94); } to { opacity: 1; transform: none; } }
+/* Hero copy: the entrance runs in CSS, so the text is there with the first
+   paint on slow phones instead of waiting for hydration */
+.hero-rise { animation: hero-rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes hero-rise { from { opacity: 0; transform: translateY(14px); } }
