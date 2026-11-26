@@ -2,7 +2,7 @@ export const aboutDict = {
   ru: {
     eyebrowLabel: "Обо мне",
     name: "Дмитрий",
-    role: "AI Creative Generalist · Visual Storyteller",
+    role: "AI Creative Generalist",
     bio: [
       "Я AI Creative Generalist с опытом работы в рекламе, анимации и кинопроизводстве. Участвую в создании визуального контента для коммерческих и медийных проектов, используя генеративный AI и LLM на разных этапах производства.",
       "За моими плечами — работа над анимационными проектами, рекламными кампаниями, digital-продакшеном и бренд-фильмами. Этот опыт позволяет мне работать с разными форматами и творческими задачами, адаптируя возможности AI под требования конкретного проекта.",
@@ -21,7 +21,7 @@ export const aboutDict = {
   en: {
     eyebrowLabel: "About",
     name: "Dmitry",
-    role: "AI Creative Generalist · Visual Storyteller",
+    role: "AI Creative Generalist",
     bio: [
       "I am an AI Creative Generalist with experience in advertising, animation and film production. I work on visual content for commercial and media projects, using generative AI and LLMs at different stages of production.",
       "My background includes animation projects, ad campaigns, digital production and brand films. That experience lets me take on different formats and creative tasks, adapting what AI can do to what a specific project needs.",
