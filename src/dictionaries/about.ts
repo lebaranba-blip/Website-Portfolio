@@ -4,10 +4,10 @@ export const aboutDict = {
     name: "Дмитрий",
     role: "AI Creative Generalist · Visual Storyteller",
     bio: [
-      "AI Creative Generalist. Строю AI-видео и визуал с нуля — сценарий, промпт-инжиниринг, генерация, монтаж, цвет.",
-      "Начинал с видеомонтажа, потом веб-дизайн, графика, бренд-айдентика. Два года назад полностью перешёл на AI-продакшн. Самоучка — кино, режиссуру и операторскую работу разбирал по фильмам, не по курсам.",
+      "Я AI Creative Generalist с опытом работы в рекламе, анимации и кинопроизводстве. Участвую в создании визуального контента для коммерческих и медийных проектов, используя генеративный AI и LLM на разных этапах производства.",
+      "За моими плечами — работа над анимационными проектами, рекламными кампаниями, digital-продакшеном и бренд-фильмами. Этот опыт позволяет мне работать с разными форматами и творческими задачами, адаптируя возможности AI под требования конкретного проекта.",
+      "Мне близок подход, в котором технологии становятся полноценной частью творческого производства, а главным остаётся качество конечного визуального результата.",
       "Генерация: Kling, Seedance, Veo, Google Flow, ChatGPT Images, Nano Banana.\nМонтаж и цвет: DaVinci Resolve, Remotion, Figma.",
-      "AI — не способ сделать картинку красивой, а инструмент полноценного продакшна. Использую его на каждом этапе, а не вместо мастерства.",
     ],
     ctaContact: "Перейти к контакту",
     services: {
@@ -23,10 +23,10 @@ export const aboutDict = {
     name: "Dmitry",
     role: "AI Creative Generalist · Visual Storyteller",
     bio: [
-      "AI Creative Generalist. I build AI video and visuals from scratch — script, prompt engineering, generation, edit, color.",
-      "Started in video editing, then web design, graphics, brand identity. Moved fully into AI production two years ago. Self-taught — I studied film, direction, and cinematography from films, not courses.",
+      "I am an AI Creative Generalist with experience in advertising, animation and film production. I work on visual content for commercial and media projects, using generative AI and LLMs at different stages of production.",
+      "My background includes animation projects, ad campaigns, digital production and brand films. That experience lets me take on different formats and creative tasks, adapting what AI can do to what a specific project needs.",
+      "I believe in an approach where technology is a full part of creative production, and the quality of the final visual result is what matters most.",
       "Generation: Kling, Seedance, Veo, Google Flow, ChatGPT Images, Nano Banana.\nEdit and color: DaVinci Resolve, Remotion, Figma.",
-      "AI isn't a way to make an image look nice — it's a tool for a full production. I use it at every stage, not instead of craft.",
     ],
     ctaContact: "Go to contact",
     services: {
