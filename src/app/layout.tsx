@@ -26,9 +26,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Дмитрий Коломиец — AI Artist",
+  title: "Дмитрий Коломиец — AI Creative Generalist",
   description: "Коммерческое AI-видео и визуал полного цикла: сценарий, промпт-инжиниринг, генерация, монтаж, цвет. Пишите в Telegram.",
-  keywords: ["AI Artist", "AI-художник", "AI видео", "AI Production", "визуал", "брендинг", "портфолио", "Kling", "Veo", "Seedance", "Remotion"],
+  keywords: ["AI Creative Generalist", "AI-художник", "AI видео", "AI Production", "визуал", "брендинг", "портфолио", "Kling", "Veo", "Seedance", "Remotion"],
   authors: [{ name: "Дмитрий Коломиец" }],
   creator: "Дмитрий Коломиец",
   metadataBase: new URL("https://www.hopelessblessed.online"),
@@ -36,10 +36,10 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   openGraph: {
-    title: "Дмитрий Коломиец — AI Artist",
+    title: "Дмитрий Коломиец — AI Creative Generalist",
     description: "Коммерческое AI-видео и визуал полного цикла: сценарий, промпт-инжиниринг, генерация, монтаж, цвет.",
     url: "https://www.hopelessblessed.online",
-    siteName: "Дмитрий Коломиец — AI Artist",
+    siteName: "Дмитрий Коломиец — AI Creative Generalist",
     type: "website",
     locale: "ru_RU",
     images: [
@@ -47,13 +47,13 @@ export const metadata: Metadata = {
         url: "/og-banner.jpg",
         width: 1200,
         height: 630,
-        alt: "Дмитрий Коломиец — AI Artist",
+        alt: "Дмитрий Коломиец — AI Creative Generalist",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Дмитрий Коломиец — AI Artist",
+    title: "Дмитрий Коломиец — AI Creative Generalist",
     description: "Коммерческое AI-видео и визуал полного цикла.",
     images: ["/og-banner.jpg"],
   },
@@ -88,7 +88,7 @@ const jsonLd = {
     "https://www.instagram.com/kolomiets.ai.prod",
     "https://www.threads.net/@kolomiets.ai.prod",
   ],
-  jobTitle: "AI Artist",
+  jobTitle: "AI Creative Generalist",
   description: "Коммерческое AI-видео и визуал полного цикла: сценарий, промпт-инжиниринг, генерация, монтаж, цвет.",
   knowsAbout: ["AI Video Production", "Visual Production", "Motion Design", "Branding", "Kling", "Veo", "Seedance", "Remotion", "DaVinci Resolve"],
 };
